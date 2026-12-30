@@ -1,0 +1,203 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Luke Lawrence — Mathematics & Software</title>
+<style>
+*{box-sizing:border-box}html{--bg:#faf7ee;--ink:#302922;--sub:#665c4e;--line:#d9cdb9;--b:#9e402d;--panel:#f4eddb;scroll-behavior:smooth}html.dark{--bg:#24231f;--ink:#faf7ee;--sub:#d6c8af;--line:#574d40;--b:#e9a58e;--panel:#34342a;color-scheme:dark}body{margin:auto;width:min(1130px,90%);background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}button,a{color:inherit;cursor:pointer;text-decoration:none;background:none;border:none;font:inherit;padding:0}a:hover,button:hover{color:var(--b)}nav,footer,.row,.links,figcaption{display:flex;align-items:center;gap:25px;flex-wrap:wrap}nav,footer{padding:21px 0;border-bottom:1px solid var(--line);font-size:14px}.logo{font:bold 27px Georgia;letter-spacing:-2px;margin-right:auto}.logo i,em,.blue{color:var(--b)}#theme{font-size:23px;line-height:1}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 16px}.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:55px 0 50px}.tag,small,figcaption{font:12px/1.5 monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--sub)}.tag:before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;background:var(--b);border-radius:100%}h1,h2,h3{font:normal 49px/1.05 Georgia;letter-spacing:-.045em;margin:0}h1{font-size:clamp(86px,9vw,132px);line-height:.89;margin:26px 0}p{color:var(--sub);max-width:64ch}.hero p{font-size:18px;max-width:420px}.links{font-size:14px;margin-top:24px;gap:19px}.solid{background:var(--b);color:var(--bg);padding:11px 20px;border-radius:30px}.solid:hover{color:var(--bg);opacity:.8}figure{margin:0;min-width:0}canvas{display:block;width:100%}#torus{cursor:grab;touch-action:none;aspect-ratio:1.43}figcaption{justify-content:center;font-size:11px;gap:14px}section{border-top:1px solid var(--line);padding:38px 0 60px}.row{justify-content:space-between}#filters{display:flex;gap:5px;flex-wrap:wrap}#filters button{font-size:14px;padding:6px 13px;border-radius:24px}.active{background:var(--ink);color:var(--bg)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 23px;margin-top:30px}.card{text-align:left;align-self:start}.card canvas{border-radius:9px;aspect-ratio:2/1;margin-bottom:18px;transition:transform .2s}.card:hover canvas{transform:translateY(-4px)}h3{font-size:30px;margin:8px 0}.card p{font-size:15px;margin:8px 0}.card b{float:right;font-weight:400}.entry{display:grid;grid-template-columns:25% 1fr auto;align-items:start;gap:14px;border-top:1px solid var(--line);padding:23px 0;text-align:left;width:100%}.entry p{margin:5px 0}.entry strong{font:26px Georgia}section>h2{margin-bottom:28px}footer{padding:36px 0 68px;border-top:1px solid var(--line)}footer strong{margin-right:auto}dialog{width:min(800px,95vw);padding:0;border:none;background:var(--bg);color:var(--ink);border-radius:14px;max-height:90dvh}dialog::backdrop{background:#302922a8}#inside{padding:0 5% 6%}#close{display:block;margin-left:auto;padding:8px 18px;position:sticky;top:0;background:var(--bg);font-size:25px;z-index:1}dialog h2{font-size:38px;margin:10px 0}dialog img,iframe{width:100%;border:none;margin-top:18px}iframe{height:54vh}dialog canvas{border-radius:8px;margin:16px 0}input{vertical-align:middle;accent-color:var(--b)}output{display:block;margin:14px 0;font:15px/1.6 monospace}dialog a,footer a{text-decoration:underline;text-underline-offset:4px}dialog a{color:var(--b);margin-right:16px}body:has(dialog[open]){overflow:hidden}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr;padding:38px 0}.hero p{max-width:none}figure{max-width:520px;margin:auto;width:100%}nav{gap:13px}.entry{grid-template-columns:1fr;gap:4px}h2{font-size:40px}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}nav{font-size:13px}nav a[href="#about"]{display:none}.pill{padding:5px 9px}.links{gap:12px}figcaption{font-size:10px;letter-spacing:.6px}.hero p{font-size:16px}#filters button{padding:5px 9px}h1{font-size:22vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.readerbar{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:14px;padding:12px 0}.readerbar button{color:var(--b)}.readerbar button:disabled{opacity:.4;cursor:default}#viewport{overflow:auto;max-height:64vh;border:1px solid var(--line)}#sheet{display:block;margin:0}#sheet.wide{width:220%;min-width:1060px}#reader{scroll-margin-top:62px;margin:14px 0 32px}#reflection{margin:0}#modal.article{inset:0;margin:0;width:100%;height:100dvh;max-height:none;max-width:none;border-radius:0;scroll-behavior:auto}
+.article #inside{max-width:1120px;margin:auto;padding:16px 5% 90px}
+.article #close{top:10px;margin-right:14px;border:1px solid var(--line);border-radius:40px;font:14px Arial;padding:10px 16px}
+.article h1{font-size:clamp(44px,6vw,83px);line-height:1.04;max-width:850px}
+.article header{border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:34px}
+.article header p{font-size:17px}.article header a{font-size:14px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:5%}
+#toc{position:sticky;top:65px;align-self:start;max-height:80vh;overflow:auto}
+#toc a{display:block;text-decoration:none;color:var(--sub);font-size:14px;margin:12px 0}
+#toc a:hover{color:var(--b)}
+article{font:19px/1.63 Georgia;min-width:0;max-width:690px}
+article p{color:inherit}article h2{font-size:36px;margin:50px 0 16px;scroll-margin-top:60px}
+article h2:first-child{margin-top:0}article img{display:block;border-radius:6px}
+article figcaption{font:14px/1.4 Arial;letter-spacing:0;text-transform:none;margin:10px 0 26px}
+article math[display=block]{display:block;overflow:auto;padding:18px 0;text-align:center;color:var(--b)}
+article #demo,article #reader,article select{font:15px/1.6 Arial}
+article #demo{border:1px solid var(--line);padding:12px;border-radius:12px}
+article #demo canvas{margin:0}
+#paperTools{scroll-margin-top:60px;font:15px Arial}
+@media(max-width:820px){.layout{display:block}#toc{position:static;margin-bottom:35px}#toc a{margin:6px 0}article{font-size:17px}article h2{font-size:30px}.article #inside{padding-top:0}article math{font-size:95%}}
+#about{display:grid;grid-template-columns:32% 1fr;gap:4%;padding:35px 0 38px}#about h2{margin-top:10px}#about small{color:var(--b)}.bio p{margin:0 0 10px;max-width:74ch}.bio p:last-child{font:italic 20px Georgia;color:var(--ink);margin:17px 0 0}.hero{padding:32px 0 36px}
+@media(max-width:800px){#about{display:block}#about h2{margin-bottom:20px}.tag{font-size:11px;letter-spacing:.7px}}
+@media(max-width:550px){nav a[href="#about"]{display:block}nav{gap:10px;font-size:12px}.logo{font-size:22px}.pill{padding:5px}nav{row-gap:8px}.hero{padding-top:24px}}
+#toc summary{cursor:pointer;font:16px Georgia;color:var(--b)}
+#toc a{margin:9px 0;font-size:13px}
+article [id]{scroll-margin-top:64px}
+article [tabindex="-1"]:focus{outline:none}
+article h3{font-size:25px;letter-spacing:-.015em;margin:30px 0 10px}
+article p{max-width:none}
+article figure{margin:36px auto;width:100%;max-width:100%}
+article figcaption{display:block;text-align:left}article figcaption p{margin:6px 0}
+article table{margin:22px auto;border-collapse:collapse;font-size:90%}
+article td,article th{padding:5px 9px;border-bottom:1px solid var(--line)}
+article a[href^="#"]{margin:0;text-decoration:none}
+article math[display=block]{color:inherit;overflow-x:auto;max-width:100%;padding:10px 0}
+article p:has(math[display=block]){overflow-x:auto}
+.equation{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.equation p{margin:0;min-width:0}.equation>span{font-size:16px}
+.statement.theorem{padding:1px 20px;border-left:3px solid var(--b);background:var(--panel)}
+.proof p:last-child:after{content:' □'}
+article span[id]{float:left;padding-right:10px;color:var(--b)}
+article header{margin:0}
+@media(max-width:820px){#toc{padding:12px 0;border-bottom:1px solid var(--line)}article table{font-size:14px}article td,article th{padding:4px}article h2{overflow-wrap:anywhere}article p{overflow-wrap:break-word}.article header a{display:inline-block;margin:5px 12px 5px 0}}
+article math[display=block]{display:block math;width:max-content;max-width:none;margin:auto;overflow:visible}
+.formula{display:block;overflow-x:auto;max-width:100%;padding:2px 0}
+article .equation p{overflow:visible}
+.article #close{position:static}
+#toc summary{font-weight:bold}
+@media(max-width:820px){.equation{display:block}.equation>span{display:block;text-align:right;font-size:14px}.article header{padding-bottom:10px}article h2{scroll-margin-top:16px}article [id]{scroll-margin-top:16px}}
+</style>
+<nav><a class=logo href="#">LL<i>.</i></a><a href="#about">About</a><a href="#work">Projects</a><a href="#research">Research</a><a class=pill id=cv>Résumé <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></a><button id=theme aria-label="Toggle color theme">☾</button></nav>
+<main><div class=hero><div><div class=tag>Seattle, WA / Menlo Park, CA</div><h1>Luke<br><em>Lawrence</em></h1><p>I develop software for autonomous aircraft at EI2. My work combines applied mathematics, simulation, and machine learning.</p><div class=links><a class=solid href="#work">View projects ↓</a><a href="https://github.com/diffeqsolver">GitHub <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></a><a href="https://www.linkedin.com/in/luke-lawrence-math/">LinkedIn <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></a></div></div>
+<figure><canvas id=torus width=1000 height=700 aria-label="Rotatable ring torus colored by Gaussian curvature. Drag or use arrow keys." tabindex=0></canvas><figcaption><button class=blue onclick="show(3)">Fig. 01 / Gaussian curvature <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></button>Drag to rotate <button id=pause>Pause</button></figcaption></figure></div>
+<section id=about><div><small>Seattle University · 2026</small><h2>About me</h2></div>
+<div class=bio><p>I earned a B.S. in mathematics with a minor in computer science. My research focused on non-Euclidean geometry. I received the Janet E. Mills Award for Undergraduate Research in Mathematics.</p>
+<p>I tutored more than 100 students per quarter in the university’s drop-in math lab. I also competed in the Putnam Mathematical Competition in 2025 and 2026.</p>
+<p>I have trained as a classical pianist for nine years.</p></div></section>
+<section id=work><div class=row><h2>Selected projects</h2><div id=filters></div></div><div class=grid id=cards></div></section>
+<section id=research><h2>Research & writing</h2><div id=papers></div></section>
+<section id=experience><h2>Experience</h2><div class=entry><small>2026 – Present</small><div><strong>EI2.ai · Co-founder & Chief Engineer</strong><p>I direct product strategy for an autonomous aircraft product line. As its sole engineer, I design, develop, and test the software.</p></div><a href="https://ei2.ai/">EI2.ai <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></a></div><div class=entry><small>Summer 2024</small><div><strong>AIBUD · Software Engineering Intern</strong><p>I used Python and PostgreSQL to store information across conversations. I tested methods to fine-tune Transformer models. I also integrated live WebRTC audio and video with responses from a language model.</p></div></div></section></main>
+<footer><strong>Contact</strong><a href="mailto:lukalawrence24@gmail.com">lukalawrence24@gmail.com <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></a><a href="#">Back to top ↑</a></footer>
+<template id="reading"><header><small>Mathematics Senior Synthesis</small>
+<h1>The Intrinsic Nature of Curvature<br><em>Gauss’s Theorema Egregium</em></h1>
+<p>Luke Lawrence · Department of Mathematics, Seattle University<br>December 11, 2026</p>
+<a href="#interactive">Interactive torus ↓</a><a href="#paperTools">Original PDF ↓</a><a id="downloadPaper" download="The_Intrinsic_Nature_of_Curvature.pdf">Download PDF ↓</a></header>
+<div class="layout"><details id="toc" open><summary>Contents</summary></details><article><!--ARTICLE--><h2 id="interactive">Interactive supplement</h2><p>Adjust the angle to examine the curvature of the ring torus. This demonstration accompanies the original paper.</p><div id="supplement"></div><h2 id="original">Original PDF</h2><div id="paperTools"></div><p style="font:15px/1.6 Arial">Author’s note · Dr. Dylan Helliwell and I worked through do Carmo’s book and the calculations ourselves, without AI.</p></article></div></template>
+<dialog id=modal><button id=close aria-label="Close details">×</button><div id=inside></div></dialog>
+<script>
+const data=/*DATA*/{}, $=id=>document.getElementById(id),pi=Math.PI,{sin,cos}=Math
+function pdf(name){let bytes=Uint8Array.from(atob(data[name]),c=>c.charCodeAt(0));return URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))}
+$('cv').href=pdf('Resume_Luke');$('cv').download='Resume_Luke.pdf'
+const paper=pdf('The_Intrinsic_Nature_of_Curvature'),poster=pdf('poster-hyperbolicity')
+let tilt=.66,spin=-.34,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag,last=0,phase=0
+const hero=$('torus')
+function ring(c,angle=tilt,turn=spin,mark=null){
+let g=c.getContext('2d'),w=c.width,h=c.height,k=Math.min(w/6.5,h/5.2),cells=[],dark=document.documentElement.classList.contains('dark')
+g.clearRect(0,0,w,h)
+function xyz(x,y,z){let b=y*sin(angle)+z*cos(angle);return [w/2+k*(x*cos(turn)-b*sin(turn)),h/2+k*(x*sin(turn)+b*cos(turn)),y*cos(angle)-z*sin(angle)]}
+function point(u,v){let r=2+cos(v);return xyz(r*cos(u),r*sin(u),sin(v))}
+g.strokeStyle=dark?'#655941':'#d0bfa5';g.setLineDash([5,7])
+for(let p of [[4,0,0],[0,4,0],[0,0,3]]){g.beginPath();g.moveTo(...xyz(...p));g.lineTo(...xyz(...p.map(x=>-x)));g.stroke()}g.setLineDash([])
+let n=80,m=38,rows=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>point(i*2*pi/n+phase,j*2*pi/m)))
+for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+let u=(i+.5)*2*pi/n+phase,v=(j+.5)*2*pi/m,t=cos(v),f=t*sin(u)*cos(angle)-sin(v)*sin(angle)
+if(f<-.06)continue
+let a=[rows[i][j],rows[i+1][j],rows[i+1][j+1],rows[i][j+1]]
+cells.push([a.reduce((s,p)=>s+p[2],0),a,t,Math.max(0,.55*f-.25*t*cos(u)-.35*sin(v))])}
+cells.sort((a,b)=>a[0]-b[0])
+for(let [,a,t,l] of cells){g.beginPath();g.moveTo(...a[0]);for(let p of a.slice(1))g.lineTo(...p);g.closePath()
+let K=t/(2+t),f=Math.abs(K)*(K>0?3:1)*(.85-.20*l),end=K>0?[158,64,45]:[37,73,105]
+g.fillStyle='rgb('+[244,237,219].map((v,i)=>Math.round(v+(end[i]-v)*f)).join(',')+')';g.fill();g.lineWidth=1;g.strokeStyle='rgba(62,46,34,.35)';g.stroke()}
+if(mark!==null){let p=point(pi/2,mark);g.beginPath();g.arc(...p.slice(0,2),9,0,7);g.fillStyle='#302922';g.fill();g.strokeStyle='white';g.lineWidth=3;g.stroke()}}
+function toggle(b){playing=b;$('pause').textContent=b?'Pause':'Rotate'}
+toggle(playing);$('pause').onclick=()=>toggle(!playing)
+hero.onpointerdown=e=>{hero.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];toggle(false)}
+hero.onlostpointercapture=()=>drag=null
+hero.onpointermove=e=>{if(drag){spin+=(e.clientX-drag[0])*.012;tilt+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];ring(hero)}}
+hero.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();toggle(false);tilt+=.12*((e.key=='ArrowDown')-(e.key=='ArrowUp'));spin+=.12*((e.key=='ArrowRight')-(e.key=='ArrowLeft'));ring(hero)}}
+function frame(t){if(playing&&t-last>65&&!$('modal').open&&scrollY<900){last=t;phase+=.006;spin+=.003;ring(hero)}requestAnimationFrame(frame)}ring(hero);requestAnimationFrame(frame)
+$('theme').onclick=()=>{$('theme').textContent=document.documentElement.classList.toggle('dark')?'☀':'☾';ring(hero)}
+const items=[
+['Simulation','Option pricing','For large simulations, my multithreaded C++ engine ran 3 to 5 times as fast as my Python version.','Heston-Hybrid-Option-Pricer'],
+['Machine learning','Mortality forecasting','I used Gaussian processes to separate seasonal changes from short-term changes in weekly U.S. mortality data.','mortality-gp'],
+['Algorithms','Parallel load balancing','I compared two methods for distributing work across four processors.','amr-load-balancing-simulation'],
+['Geometry','The Intrinsic Nature of Curvature','Gauss’s Theorema Egregium · Senior paper · 2026'],
+['Geometry','Geodesics & hyperbolicity','Taxicab geometry on the hyperbolic half-plane · Research poster · 2025–26'],
+['Finance','Term structure & recession signals','Research outline · In progress']]
+function draw(c,i,x=1){
+const g=c.getContext('2d'),w=c.width,h=c.height
+let seed=91,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+g.fillStyle=['#dce5eb','#e4e8d8','#f1e6d1','#e9ecfa','#ece4d4'][i];g.fillRect(0,0,w,h)
+function line(pts,color,l=2){g.strokeStyle=color;g.lineWidth=l;g.beginPath();pts.forEach(p=>g.lineTo(...p));g.stroke()}
+for(let j=1;j<12;j++){line([[j*w/12,0],[j*w/12,h]],'#96836b30',1);line([[0,j*h/12],[w,j*h/12]],'#96836b30',1)}
+if(i===0){for(let j=0;j<22;j++){let s=1,v=.04,pts=[]
+for(let a=0;a<=200;a++){pts.push([a*w/200,h*(.6-(s-1)*.82)]);let z=Math.sqrt(-2*Math.log(rand()))*cos(2*pi*rand()),b=Math.sqrt(-2*Math.log(rand()))*cos(2*pi*rand()),r=Math.sqrt(v/200);s*=Math.exp((.04-v/2)/200+r*z);v=Math.max(0,v+2*(.04-v)/200+x*r*(-.6*z+.8*b))}line(pts,j===0?'#9e402d':j%3?'#25496988':'#54713777',j===0?4:1.7)}}
+if(i===1){let pts=Array.from({length:301},(_,a)=>[a*w/300,h*(.58+.095*sin(a*.14)-.38*Math.exp(-(((a-205)/10)**2))-.0004*a)]);g.beginPath();for(let [a,b] of pts)g.lineTo(a,b-32);for(let [a,b] of pts.slice().reverse())g.lineTo(a,b+32);g.fillStyle='#9aab7777';g.fill();line(pts,'#56643c',4);for(let [a,b] of pts){g.beginPath();g.arc(a,b+55*(rand()+rand()-1),2.4,0,7);g.fillStyle='#56643caa';g.fill()}}
+if(i===2){let side=Math.min(w*.89,h*1.72)/16,loads=Array(4).fill(0),cells=[]
+for(let j=0;j<128;j++){let a=0,b=0,t=j;for(let s=1;s<16;s*=2){let rx=1&t>>1,ry=1&(t^rx);if(!ry){if(rx){a=s-1-a;b=s-1-b}let tmp=a;a=b;b=tmp}a+=s*rx;b+=s*ry;t>>=2}cells.push([a,b,1+Math.floor(10*rand())])}
+let total=cells.reduce((a,b)=>a+b[2],0),acc=0
+for(let [a,b,l] of x?cells:cells.sort((a,b)=>b[2]-a[2])){let group=x?Math.floor(4*acc/total):loads.indexOf(Math.min(...loads));acc+=l;loads[group]+=l;g.fillStyle=['#7894a8','#c17d69','#d7b57e','#899875'][group];g.globalAlpha=.55+.045*l;g.fillRect(w/2+(a-8)*side,h/2+(b-4)*side,side-2,side-2)}g.globalAlpha=1;return loads}
+if(i===4){let a=w*.18,b=h*.8,X=a+x*h*.1,Y=h*.2;line([[a,b],[X,Y]],'#9e402d',4);line([[a,b],[X,b],[X,Y]],'#254969',5);g.font='24px Georgia';g.fillStyle='#302922';g.fillText('A',a-24,b);g.fillText('B',X+7,Y)}}
+for(let i=0;i<3;i++)$('cards').insertAdjacentHTML('beforeend','<button class=card onclick="show('+i+')"><canvas width=720 height=360></canvas><small>'+items[i][0]+'</small><h3>'+items[i][1]+' <b><span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></b></h3><p>'+items[i][2]+'</p></button>')
+document.querySelectorAll('.card canvas').forEach((c,i)=>draw(c,i,i?1:.42))
+;['All',...items.slice(0,3).map(i=>i[0])].forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{document.querySelectorAll('#filters button').forEach(a=>a.classList.toggle('active',a===b));document.querySelectorAll('.card').forEach((c,j)=>c.hidden=!!i&&j!==i-1)};$('filters').append(b);if(!i)b.click()})
+items.slice(3).forEach(([k,t,d],j)=>$('papers').insertAdjacentHTML('beforeend','<button class=entry onclick="show('+(j+3)+')"><small>0'+(j+1)+' / '+k+'</small><div><strong>'+t+'</strong><p>'+d+'</p></div><span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></button>'))
+$('close').onclick=()=>$('modal').close()
+function show(i){
+$('inside').onclick=null
+if(i===3&&location.hash!=='#curvature')history.pushState({reading:true},'','#curvature')
+
+let [cat,title,desc,repo]=items[i],para=[
+'I implemented the Heston model in C++ and used pybind11 to call the simulation from Python. The model lets variance change randomly over time. Adjust the slider to compare 22 simulated price paths. Each run uses the same random inputs.',
+'The first model included short-term pandemic effects in the long-term trend. I limited the rate of change of that trend. I added a separate component for sudden changes. On the 2023 test data, the root mean square error decreased from 0.141 to 0.083 log units. Coverage of the 95% prediction intervals increased from 76% to 89%. The project thumbnail uses simulated data. Select a figure below to see the original analysis.',
+'I tested 52 blocks on four simulated processors. Hilbert partitioning reduced completion time by 21% compared with the longest processing time first (LPT) algorithm. The example below uses 128 cells. LPT assigns the largest tasks first. Hilbert partitioning groups nearby cells. Each color identifies a processor. Darker cells require more work.',
+'',
+'Two other students and I studied a hyperbolic half-plane with a taxicab metric under the direction of Dr. Dylan Helliwell. I developed proofs of Gromov hyperbolicity. I used computational models to test conjectures about shortest paths. I presented the results at Seattle University and at the 2026 PNW MAA Conference.',
+'I plan to evaluate whether the difference between long-term and short-term U.S. Treasury yields helps predict recessions. I will compare interest rate models and test their predictions against historical data.'][i]
+let goPage;let doc=i===3?paper:poster
+$('inside').innerHTML='<small>'+cat+'</small><h2>'+title+'</h2><p>'+desc+'</p><p>'+para+'</p>'+(repo?'<a href="https://github.com/diffeqsolver/'+repo+'">View source on GitHub <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></a>':'')+'<div id=demo></div>'+([3,4].includes(i)?'<a target="_blank" href="'+doc+'">Open PDF <span aria-hidden="true" style="display:inline-block;transform:rotate(-45deg)">→</span></a><a download="'+(i===3?'The_Intrinsic_Nature_of_Curvature':'Hyperbolicity_Poster')+'.pdf" href="'+doc+'">Download PDF ↓</a><div id="reader"></div>':'')
+if(i===3||i===4){
+ const pages=i===3?data.paper:data.poster
+ const reader=$('reader')
+ reader.innerHTML='<div class="readerbar"><button id="prev">← Prev</button><span aria-live="polite" id="count"></span><button id="next">Next →</button><button id="zoom">Zoom in</button></div><div id="viewport" tabindex="0"><img id="sheet"></div>'
+ let n=0
+ function render(j){
+  n=j
+  $('sheet').src='data:image/jpeg;base64,'+pages[n]
+  $('sheet').alt=(i===3?'The Intrinsic Nature of Curvature':'Geodesics and Hyperbolicity poster')+', page '+(n+1)
+  $('count').textContent='Page '+(n+1)+' of '+pages.length
+  $('prev').disabled=n===0;$('next').disabled=n===pages.length-1
+  $('prev').hidden=$('next').hidden=pages.length===1
+  $('viewport').scrollTo(0,0)
+ }
+ $('prev').onclick=()=>render(n-1);$('next').onclick=()=>render(n+1)
+ $('zoom').onclick=()=>{let z=$('sheet').classList.toggle('wide');$('zoom').textContent=z?'Fit width':'Zoom in'}
+ goPage=render;render(0)
+}
+$('modal').classList.toggle('article',i===3);$('close').textContent=i===3?'← Portfolio':'×';$('modal').showModal();$('modal').scrollTop=0
+if(i===3){
+const tools=$('reader'), demo=$('demo'), links=Array.from($('inside').children).filter(x=>x.tagName==='A')
+$('inside').replaceChildren($('reading').content.cloneNode(true))
+$('downloadPaper').href=paper
+$('paperTools').append(...links,tools)
+$('supplement').append(demo)
+document.querySelectorAll('article img[data-asset]').forEach(img=>img.src='data:image/png;base64,'+data[img.dataset.asset])
+$('toc').open=innerWidth>820
+document.querySelectorAll('article math[display=block]').forEach(m=>{
+ const wrap=document.createElement('span');wrap.className='formula';m.replaceWith(wrap);wrap.append(m)
+ const resize=()=>{m.style.fontSize='1em';let ratio=wrap.clientWidth/Math.max(1,m.scrollWidth)
+ if(ratio<1)m.style.fontSize=Math.max(.79,ratio*.98)+'em'
+ wrap.tabIndex=wrap.scrollWidth>wrap.clientWidth?0:-1}
+ resize()
+})
+$('paperTools').insertAdjacentHTML('beforeend','<p><button onclick="document.getElementById(&quot;modal&quot;).close()">← Return to portfolio</button></p>')
+document.querySelectorAll('article h2').forEach(h=>{let a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;$('toc').append(a)})
+$('inside').onclick=e=>{const a=e.target.closest('a');if(!a||!a.hash)return
+const dest=$(a.hash.slice(1));if(!dest)return
+e.preventDefault();if(innerWidth<=820)$('toc').open=false
+dest.scrollIntoView({block:'start'});dest.tabIndex=-1;dest.focus({preventScroll:true})}
+}
+if(i===5)return
+let keys=Object.keys(data).filter(k=>k.startsWith('mortality'))
+if(i===1){$('demo').innerHTML='<p><select aria-label="Analysis figure" id=pick>'+keys.map(k=>'<option value="'+k+'">'+k.replace(/^.*?[_]/,'').replaceAll('_',' ')+'</option>').join('')+'</select></p><img id=plot alt="Mortality analysis">';$('pick').onchange=()=>{$('plot').src='data:image/png;base64,'+data[$('pick').value];$('plot').alt=$('pick').selectedOptions[0].text};$('pick').onchange();return}
+$('demo').innerHTML='<canvas id=graph width=900 height=470></canvas><label>'+['Volatility of variance','','Assignment method','Angle around the tube','Horizontal distance'][i]+' '+(i===2?'<select id=pick><option value=1>Hilbert</option><option value=0>LPT</option></select>':'<input id=pick type=range min=0 max='+[100,0,1,360,12][i]+' value='+[42,0,1,0,9][i]+'>')+'</label><output id=result></output>'
+$('pick').oninput=()=>{let x=+$('pick').value,c=$('graph'),s=''
+if(i===0){draw(c,0,x/100);s='σ = '+(x/100).toFixed(2)+' · One year, 200 time steps'}
+if(i===2)s='Work per processor: '+draw(c,2,x).join(' / ')+' units'
+if(i===3){let v=x*pi/180,t=cos(v);ring(c,-v,-.2,v);
+let g=c.getContext('2d');g.strokeStyle='#96836b';g.lineWidth=2;g.beginPath();g.arc(96,98,66,0,7);g.stroke();g.strokeStyle='#9e402d';g.lineWidth=4;g.beginPath();g.moveTo(96,98);g.lineTo(96+66*t,98-66*sin(v));g.stroke();g.fillStyle='#9e402d';g.beginPath();g.arc(96+66*t,98-66*sin(v),7,0,7);g.fill();g.font='21px monospace';g.fillStyle=getComputedStyle(document.body).color;g.fillText('Gauss map',36,196);s='φ = '+x+'° · K = cos φ / (2 + cos φ) = '+(Math.abs(t)<1e-8?'0 (zero curvature)':(t/(2+t)).toFixed(3)+(t>0?' (outer side)':' (inner side)'))}
+if(i===4){draw(c,4,x);s='Flat-plane example · Euclidean distance '+Math.hypot(x,6).toFixed(2)+' · Taxicab distance '+(x+6)}
+$('result').textContent=s};$('pick').oninput()
+if(!i)$('demo').insertAdjacentHTML('beforeend','<img alt="Heston engine convergence and speedup" src="data:image/png;base64,'+data['heston-convergence-speedup']+'">')
+}
+$('modal').addEventListener('close',()=>{if(location.hash==='#curvature'){if(history.state?.reading)history.back();else history.replaceState(null,'',location.href.split('#')[0])}})
+function route(){if(location.hash==='#curvature')show(3);else if($('modal').open)$('modal').close()}
+window.addEventListener('popstate',route);route()
+</script></html>

@@ -1,6 +1,11 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "**/*.qmd"
+    - "!portfolio/**"
+  post-render:
+    - python publish_portfolio.py
 
 website:
   title: "Luke Lawrence"

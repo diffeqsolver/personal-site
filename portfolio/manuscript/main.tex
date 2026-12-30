@@ -1,0 +1,774 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{float}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}[definition]{Example}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title[The Intrinsic Nature of Curvature]{The Intrinsic Nature of Curvature\\Gauss's Theorema Egregium}
+\author{Luke Lawrence}
+\address{Department of Mathematics, Seattle University}
+\date{[December 11th, 2026]}
+\begin{document}
+\begin{abstract}
+The study of surface curvature introduces an important distinction between intrinsic and extrinsic geometry. We examine how much can be learned about a surface using only distances and angles measured along it. This independent-study paper develops this idea from curvature of plane curves to the Gauss map and Gaussian curvature. The ring torus serves as an example, illustrating how Gaussian curvature varies across a single surface. The proof of the Theorema Egregium uses mixed partial derivatives of a moving frame made from two coordinate tangent directions and a perpendicular normal vector. We show that Gaussian curvature is completely determined by the first fundamental form.
+\end{abstract}
+\maketitle
+\begin{center}
+Mathematics Senior Synthesis\\
+Seattle University
+\end{center}
+
+\section{Introduction and motivation}
+
+Roll a flat sheet of paper into a cylinder without stretching it.
+A straight line drawn in the direction of rolling becomes a circular
+arc in space, while a line parallel to the axis stays straight. The surface
+has changed shape, but lengths and angles measured along the paper
+stay the same. Which properties of curvature can these measurements
+detect?
+
+Curvature on a surface depends on direction. On the cylinder, the
+unit normal turns as we move around the axis and stays fixed as we
+move parallel to it. These two directions give the principal
+curvatures, the extreme values of the signed normal curvature.
+Their product is the Gaussian curvature $K$. For the cylinder that
+product is zero, as it is for the plane.
+
+Gauss's \emph{Theorema Egregium} explains why the plane and the
+cylinder have the same Gaussian curvature. The first fundamental
+form, which specifies how to measure lengths and angles on a
+surface, determines its Gaussian curvature $K$. A local isometry
+preserves the first fundamental form and therefore preserves $K$.
+Gauss established this result in his 1827 work on curved surfaces
+\cite[pp.~833--834]{katz}.
+
+Following do Carmo \cite{docarmo}, we first define $K$ as the
+determinant of the differential of the Gauss map. This definition
+uses how the unit normal changes in space. To prove the theorem,
+we differentiate a frame formed by two coordinate tangent vectors
+and the unit normal. Equality of mixed partial derivatives then
+gives a formula for $K$ that uses only the metric coefficients and
+their derivatives. Both formulas give the same result for a ring
+torus: $K$ is positive on the outer side, negative on the inner
+side, and zero along the upper and lower parallels.
+
+\section{Preliminaries on curves}
+\subsection{Regular curves and arc length}
+A parametrized curve is a smooth map $\alpha:I\to\mathbb R^3$ on an
+open interval $I$. It is \emph{regular} if $\alpha'(t)\ne 0$ for all
+$t\in I$. The derivative gives the velocity of a point tracing the
+curve, and its norm gives the speed. Tracing the same path at different
+speeds changes the velocity, so we remove this choice by using
+distance along the curve as the parameter \cite[Chapter 1]{docarmo}.
+
+Fix $t_0\in I$ and define the signed arc length
+\[
+s(t)=\int_{t_0}^{t}\|\alpha'(u)\|\,du.
+\]
+Using the fundamental theorem of calculus, we obtain $s'(t)=\|\alpha'(t)\|>0$. By the inverse function theorem, we know that the function has a smooth inverse on its image
+\[
+t'(s)=\frac{1}{\|\alpha'(t(s))\|}.
+\]
+ If $\beta(s)=\alpha(t(s))$, then the chain rule gives
+\[
+\beta'(s)=\frac{\alpha'(t(s))}{\|\alpha'(t(s))\|}.
+\]
+Thus $\|\beta'(s)\|=1$. From now on, $\alpha(s)$ denotes a curve
+already parametrized by arc length.
+
+\subsection{Curvature from the unit tangent}
+For a unit speed curve $\alpha(s)$ the unit tangent is $T(s)=\alpha'(s)$. Curvature measures the rate of change of this tangent per unit of arc length.
+\begin{definition}
+The curvature of a unit-speed curve is
+$\kappa(s)=\|T'(s)\|=\|\alpha''(s)\|$.
+\end{definition}
+Since $\langle T,T\rangle=1$, differentiating gives
+$\langle T',T\rangle=0$. Therefore $T'$ points perpendicular to $T$.
+
+A straight line has a constant unit tangent and curvature zero. On the other hand, for a circle of radius $r>0$, the unit-speed parametrization
+\[
+\alpha(s)=(r\cos(s/r),r\sin(s/r),0)
+\]
+has second derivative
+\[
+\alpha''(s)=-\frac{1}{r}(\cos(s/r),\sin(s/r),0).
+\]
+This acceleration vector points toward the center and has length $1/r$.
+
+\begin{remark}
+In the classical geometric approach, the curvature at a point came
+from a circle that best approximates the curve there. At a point with $\kappa>0$, we can define the unit normal as $n=T'/\kappa$. In the plane spanned by $T$ and $n$, place the center at $\alpha+n/\kappa$ and draw a circle of radius $1/\kappa$. When we trace it through the contact point at unit speed with tangent $T$, its acceleration is $\kappa n=\alpha''$. Thus the curve and the circle agree through second order at that point. This is the
+\emph{osculating circle}. The derivative of the unit tangent gives the classical
+reciprocal radius. Figure~\ref{fig:curve} shows the construction for a plane curve.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.54\linewidth]{figures/curve.pdf}
+\caption{The tangent $T$, principal normal $n$, and osculating circle.}
+\label{fig:curve}
+\end{figure}
+
+\subsection{The Frenet frame}
+A moving frame provides a way to describe how geometric directions change as we move along a curve or surface. For a curve in \(\mathbb{R}^3\), the Frenet frame uses the tangent, normal, and binormal vectors to describe its local geometry. A surface requires a similar construction, but one that accounts for the two independent directions in the tangent plane, as well as the direction perpendicular to it. This allows us to study how a surface bends and changes from point to point.
+
+Where $\kappa>0$, the vectors $T$, $n$, and $B=T\times n$ form
+the Frenet frame. They give us three directions attached to a point
+of a space curve. The relation $T'=\kappa n$ is an example of what
+a moving frame can tell us. The coefficient of $n$ measures how
+quickly the tangent turns as we move along the curve.
+
+A surface calls for a different frame. At a point on a surface there
+are many curves we can follow, and their tangent vectors fill a plane.
+To study how the surface changes, we want two directions that span
+that plane and a third direction perpendicular to it. We will use a mapping from a region in $\mathbb{R}^2$ to $\mathbb{R}^3$ to supply the surface
+coordinates in the first two directions. 
+
+\section{Regular surfaces}
+\subsection{Constructing a surface parameterization}
+A regular surface $S\subset\mathbb R^3$ can be described near each
+of its points by two coordinates. More precisely, for each $p\in S$,
+there is a smooth local parametrization
+\[
+\mathbf{x}:U\longrightarrow \mathbf{x}(U)\subset S,
+\]
+where $U$ is an open region in $\mathbb R^2$ and $\mathbf{x}(U)$ is an open
+neighborhood of $p$ in $S$. The map is a homeomorphism onto its
+image and has rank two at every point of $U$. Its inverse is a
+coordinate chart. To help with visualization, imagine $(u,v)$ as a point in the
+parameter plane $U$, and $\mathbf{x}(u,v)$ as a point on a surface in space.
+\cite[Chapter 2]{docarmo}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/surface_parametrization.pdf}
+\caption{The parametrization $\mathbf{x}$ maps the open region
+$U\subset\mathbb R^2$ onto the shaded patch $\mathbf{x}(U)\subset S$.
+The marked point $(u_0,v_0)$ maps to $p=\mathbf{x}(u_0,v_0)$.}
+\label{fig:surface-parametrization}
+\end{figure}
+
+\subsection{The tangent plane}
+
+Let $q=(u_0,v_0)\in U$ and $p=\mathbf{x}(q)\in S$.
+Through $q$, draw one short line segment in the $u$ direction
+and another in the $v$ direction. The parametrization $\mathbf{x}$
+maps these segments to coordinate curves through $p$ on the surface.
+
+The differential
+\[
+d\mathbf{x}_q:T_qU\longrightarrow T_pS
+\]
+is the \emph{push-forward} of $\mathbf{x}$ at $q$. It sends the
+coordinate basis vectors $(1,0)$ and $(0,1)$ to the velocity vectors
+$\mathbf{x}_u(q)$ and $\mathbf{x}_v(q)$ of the corresponding
+coordinate curves. Since $d\mathbf{x}_q$ has rank two, these two
+vectors are linearly independent.
+
+More generally, a curve $\gamma(t)=\mathbf{x}(u(t),v(t))$ has velocity
+\begin{equation}\label{eq:velocity}
+\gamma'=u'\mathbf{x}_u+v'\mathbf{x}_v.
+\end{equation}
+Conversely, the velocity $a\mathbf{x}_u+b\mathbf{x}_v$ at $p$ comes from the image of
+a short line segment in $U$ with direction $(a,b)$. Thus the tangent space at
+$p$ is exactly the plane of velocities of curves on the surface through
+$p$,
+\[
+T_pS=\operatorname{span}\{\mathbf{x}_u,\mathbf{x}_v\}.
+\]
+
+\subsection{The coordinate frame}
+The linear independence of the coordinate tangent vectors makes $\mathbf{x}_u\times \mathbf{x}_v$ nonzero, so we can define
+\[
+N=\frac{\mathbf{x}_u\times \mathbf{x}_v}{\|\mathbf{x}_u\times \mathbf{x}_v\|}.
+\]
+The vectors $(\mathbf{x}_u,\mathbf{x}_v,N)$ give a basis at each point of the surface patch.
+The first two vectors span the tangent plane, and the third is perpendicular
+to it. The lengths of the coordinate tangents and the angle between
+them can vary from point to point. Their inner products give the
+coefficients of the surface metric.
+
+Figure~\ref{fig:tangent-plane} shows the coordinate curves through
+$p$ and the frame they determine.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.83\linewidth]{figures/tangent_plane.pdf}
+\caption{Two coordinate curves through $p$ on a surface patch.
+Their velocity vectors $\mathbf{x}_u$ and $\mathbf{x}_v$ lie in
+the shaded tangent plane. The unit normal $N$ is perpendicular to it.}
+\label{fig:tangent-plane}
+\end{figure}
+
+\subsection{Orientation}
+On a single coordinate patch we can choose the unit normal using
+$\mathbf{x}_u\times\mathbf{x}_v$. On an overlap, a change of coordinates
+multiplies this cross product by the Jacobian determinant of the
+coordinate change. Thus two patches give the same unit normal when
+that determinant is positive. A surface is \emph{orientable} if it
+admits a cover by coordinate patches whose transitions have positive
+Jacobian determinants. Choosing such a compatible family gives an
+orientation and hence a smooth unit normal field
+\cite[Section 2-6, pp.~103--104]{docarmo}.
+
+\section{The first fundamental form}
+On each tangent plane, we use the Euclidean inner product inherited from $\mathbb R^3$. The associated quadratic form $\textbf{I}_p(w)=\langle w,w\rangle$ for a vector $w\in T_pS$ is the \emph{first fundamental form} at $p$
+\cite[Section 2-5, p.~92]{docarmo}. It gives the squared speed of any
+surface curve with velocity $w$ there, and introduces a notion of metric structure and angle on a surface.
+In the coordinate basis its coefficients are
+\[
+E=\langle \mathbf{x}_u,\mathbf{x}_u\rangle,\qquad F=\langle \mathbf{x}_u,\mathbf{x}_v\rangle,\qquad
+G=\langle \mathbf{x}_v,\mathbf{x}_v\rangle .
+\]
+Taking the squared norm of the curve's velocity gives
+$\|\gamma'\|^2=E u'^2+2F u'v'+Gv'^2$, with the coefficients evaluated
+along the curve. We can adapt the arc length formula for curves in space. The length between parameter values $a$ and $b$
+is
+\[
+L=\int_a^b\sqrt{E u'^2+2F u'v'+Gv'^2}\,dt .
+\]
+The notation $\textbf{I}=E\,du^2+2F\,du\,dv+G\,dv^2$ expresses the same rule
+for a small step along a surface, moving in the direction of the surface's tangent plane at a point.
+
+The form gives angles through the usual inner-product formula for the
+cosine. It gives areas through
+$\|\mathbf{x}_u\times \mathbf{x}_v\|^2=EG-F^2$. In particular, the area element of the
+patch is $\sqrt{EG-F^2}\,du\,dv$. The rank condition of the push-forward map ensures
+$EG-F^2>0$.
+
+\begin{example}[A plane and a cylinder]
+On a cylinder of radius $a$, use the parameterization
+\[
+\mathbf{x}(u,v)=(a\cos(u/a),\,a\sin(u/a),\,v),
+\]
+where $u$ ranges over an interval shorter than one full turn.
+The two tangent vectors have length one and are perpendicular.
+The plane patch and the cylinder patch have the same first fundamental form, \(du^2+dv^2\). The parametrization is a local isometry because its differential preserves tangent inner products. It therefore preserves the lengths of curves in the patch.
+\cite[Section 4-2]{docarmo}. This is the mathematical model for rolling
+the sheet of paper.
+\end{example}
+
+
+
+\section{The Gauss map}
+
+We define a map that takes each point on the surface and assigns it a unit normal vector.
+
+\begin{definition}
+Let $S\subset\mathbb R^3$ be an oriented regular surface with smooth
+unit normal field $N$. The \emph{Gauss map} is
+\[
+N:S\longrightarrow \mathbb S^2,\qquad p\longmapsto N(p),
+\qquad
+\mathbb S^2=\{q\in\mathbb R^3:\|q\|=1\}.
+\]
+On a coordinate patch $\mathbf{x}$ compatible with the orientation,
+\[
+(N\circ\mathbf{x})(u,v)
+ =\frac{\mathbf{x}_u\times\mathbf{x}_v}
+        {\|\mathbf{x}_u\times\mathbf{x}_v\|}.
+\]
+\end{definition}
+
+The map records the direction of the chosen normal at each point.
+To see the image of $p$, take the normal based at $p$ and translate
+its tail to the origin. Its tip is $N(p)$ on the unit sphere.
+Figure~\ref{fig:normals} shows the normals before this translation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.74\linewidth,trim=40 45 40 55,clip]{figures/torus_normals.pdf}
+\caption{Outward unit normals on the torus with $R=2$ and $r=1$.}
+\label{fig:normals}
+\end{figure}
+
+The Gauss map can send different points to the same point on the
+sphere. Both the inner and outer equators of the torus map onto the
+equator of the sphere. Along the upper parallel, every outward
+normal points straight up, so the entire parallel maps to the north
+pole (Figure~\ref{fig:gauss-map}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/torus_gauss_map.pdf}
+\caption{Three parallels and their Gauss images. The red outer equator
+and dashed blue inner equator both map onto the equator of the unit
+sphere. The green upper parallel maps to the north pole.}
+\label{fig:gauss-map}
+\end{figure}
+
+\subsection{The differential of the Gauss map}
+
+Let $p\in S$ and $w\in T_pS$. Choose a surface curve $\gamma$ with
+$\gamma(0)=p$ and $\gamma'(0)=w$. The velocity of its image on the
+sphere is
+\[
+dN_p(w)=\left.\frac{d}{dt}N(\gamma(t))\right|_{t=0}.
+\]
+This velocity depends only on $w$. In particular, if the normal
+stays constant along $\gamma$, then $dN_p(w)=0$. This happens for
+vectors tangent to the upper parallel of the torus.
+
+The differential has domain $T_pS$ and codomain
+$T_{N(p)}\mathbb S^2$. Viewed as linear subspaces of $\mathbb R^3$,
+both planes are $N(p)^\perp$. For the surface, $N(p)$ is the unit
+normal by definition. For the sphere, $N(p)$ is the radius vector
+at the image point. We therefore regard $dN_p$ as a linear map
+from $T_pS$ to itself.
+
+In surface coordinates, the chain rule gives
+\[
+dN_p(\mathbf{x}_u)=N_u,\qquad dN_p(\mathbf{x}_v)=N_v,
+\]
+where $N_u$ and $N_v$ are the partial derivatives of
+$N\circ\mathbf{x}$ at the coordinates of $p$
+\cite[Sections 3-2 and 3-3]{docarmo}.
+
+\begin{theorem}[Self-adjointness of the Gauss-map differential]
+For every $p\in S$, the map $dN_p:T_pS\to T_pS$ is self-adjoint
+with respect to the tangent-plane inner product
+\cite[Section 3-2, pp.~140--141]{docarmo}.
+\end{theorem}
+
+\begin{proof}
+Since $\mathbf{x}_u,\mathbf{x}_v$ form a basis of $T_pS$, it
+suffices to check the mixed pair:
+\[
+\langle N_u,\mathbf{x}_v\rangle
+  =\langle\mathbf{x}_u,N_v\rangle.
+\]
+Differentiating $\langle N,\mathbf{x}_v\rangle=0$ with respect
+to $u$ gives
+$\langle N_u,\mathbf{x}_v\rangle=-\langle N,\mathbf{x}_{vu}\rangle$.
+Differentiating $\langle N,\mathbf{x}_u\rangle=0$ with respect
+to $v$ gives
+$\langle\mathbf{x}_u,N_v\rangle=-\langle N,\mathbf{x}_{uv}\rangle$.
+The two right-hand sides agree by equality of mixed partials.
+\end{proof}
+
+%%insert 2nd form here
+\section{The second fundamental form}\label{sec:second-form}
+\subsection{Normal acceleration}
+The first form measures the squared length of a tangent vector.
+To describe how the tangent plane turns, do Carmo uses the quadratic
+form associated with the self-adjoint map $-dN_p$. For a fixed
+choice of $N$, this is the \emph{second fundamental form}:
+\[
+\textbf{II}_p(w)=-\langle dN_p(w),w\rangle,\qquad w\in T_pS.
+\]
+If $\gamma$ is a surface curve with $\gamma(0)=p$ and
+$\gamma'(0)=w$, then $\langle N(\gamma(t)),\gamma'(t)\rangle=0$.
+Differentiate at $t=0$ to get
+\[
+\textbf{II}_p(w)=\langle N(p),\gamma''(0)\rangle.
+\]
+When $\gamma$ has unit speed, this signed normal component of its
+curvature vector is its \emph{normal curvature}. In particular,
+two unit-speed curves through $p$ with the same tangent line have
+the same normal curvature there, since $\textbf{II}_p(-w)=\textbf{II}_p(w)$. This is
+Meusnier's observation \cite[Section 3-2, pp.~141--142]{docarmo}.
+To express $\textbf{II}$ in coordinates, take the normal components of the
+three second partial derivatives:
+\begin{equation}\label{eq:second-coeffs}
+e=\langle\mathbf{x}_{uu},N\rangle,\qquad
+f=\langle\mathbf{x}_{uv},N\rangle,\qquad
+g=\langle\mathbf{x}_{vv},N\rangle.
+\end{equation}
+Differentiating the velocity of a surface curve
+$\gamma(t)=\mathbf{x}(u(t),v(t))$ gives terms involving
+$\mathbf{x}_u u''$ and $\mathbf{x}_v v''$. Those terms are tangent,
+so their inner products with $N$ vanish. The terms that remain give
+\[
+\langle\gamma'',N\rangle=e(u')^2+2fu'v'+g(v')^2.
+\]
+Thus $\textbf{II}=e\,du^2+2f\,du\,dv+g\,dv^2$ records the normal component
+of the acceleration for a given tangent velocity
+\cite[Section 3-3]{docarmo}.
+
+%insert principal here 
+\section{Principal and Gaussian curvature}
+
+Since $dN_p$ is self-adjoint, it has an orthonormal eigenbasis
+$w_1,w_2$ with corresponding eigenvalues $-k_1,-k_2$.
+The vectors are called the \emph{principal directions}, and
+$k_1,k_2$ are the \emph{principal curvatures}.
+
+Every unit tangent vector can be written as
+$w=\cos\theta\,w_1+\sin\theta\,w_2$. Using the second
+fundamental form, its normal curvature is
+\[
+\textbf{II}_p(w)
+=k_1\cos^2\theta+k_2\sin^2\theta.
+\]
+Thus the principal curvatures are the minimum and maximum
+values of the normal curvature at $p$.
+
+The \emph{Gaussian curvature} is the product of the principal
+curvatures:
+\[
+K(p)=k_1k_2=\det(-dN_p)=\det(dN_p).
+\]
+The last equality holds because the tangent plane is
+two-dimensional. Reversing the unit normal changes the
+signs of both principal curvatures but leaves $K$ unchanged.
+Positive Gaussian curvature means the principal curvatures
+have the same sign, negative curvature means they have
+opposite signs, and zero curvature means at least one
+vanishes.
+
+On a cylinder of radius $a$ with the outward unit normal, the
+axial direction and the circular direction are principal directions.
+The normal is constant along a straight generator, so the axial
+principal curvature is $0$. Along a circular section, the
+curvature vector points toward the axis, so the circular principal
+curvature is $-1/a$. Figure~\ref{fig:cylinder-principal} shows both
+sections for $a=1$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.83\linewidth]{figures/cylinder_principal_curvatures.pdf}
+\caption{Normal sections at $p$ on a unit cylinder. The axial section is
+a straight line. The circular section bends toward the axis, opposite
+the outward normal $N$ at $p$.}
+\label{fig:cylinder-principal}
+\end{figure}
+
+
+
+\begin{example}[The torus]
+Take major radius $R=2$ and minor radius $r=1$. We use coordinates
+$(\theta,\phi)$, where $\theta$ is the angle around the axis and
+$\phi$ is the angle around a meridian. Set $\rho=2+\cos\phi$.
+The parametrization is
+\[
+\mathbf{x}(\theta,\phi)
+  =(\rho\cos\theta,\rho\sin\theta,\sin\phi).
+\]
+The angles are periodic. We restrict them to a local patch when we
+use them as coordinates. Differentiating gives
+\begin{align*}
+\mathbf{x}_\theta &= \rho(-\sin\theta,\cos\theta,0),\\
+\mathbf{x}_\phi &= (-\sin\phi\cos\theta,-\sin\phi\sin\theta,\cos\phi).
+\end{align*}
+The vectors are orthogonal, with lengths $\rho$ and $1$. Consequently,
+the first fundamental form is $\rho^2\,d\theta^2+d\phi^2$.
+
+The cross product $\mathbf{x}_\theta\times\mathbf{x}_\phi$ points
+outward. Normalizing it gives
+\[
+N=(\cos\phi\cos\theta,\cos\phi\sin\theta,\sin\phi).
+\]
+Its two derivatives are
+\begin{align*}
+N_\theta
+  &= \cos\phi(-\sin\theta,\cos\theta,0)
+   = \frac{\cos\phi}{2+\cos\phi}\mathbf{x}_\theta,\\
+N_\phi
+  &= (-\sin\phi\cos\theta,-\sin\phi\sin\theta,\cos\phi)
+   = \mathbf{x}_\phi.
+\end{align*}
+Each coordinate tangent is an eigenvector of $-dN_p$, so
+\[
+k_\theta=-\frac{\cos\phi}{2+\cos\phi},\qquad
+k_\phi=-1,\qquad
+K=\frac{\cos\phi}{2+\cos\phi}.
+\]
+The principal curvature $k_\phi$ in the meridian direction is
+constant. The other principal curvature, $k_\theta$, changes sign
+as we cross the top parallel. Along that parallel, $\phi=\pi/2$
+and $\theta$ varies. The unit normal stays fixed at $(0,0,1)$, so
+$N_\theta=0$ and $k_\theta=0$. Figure~\ref{fig:heat} shows how $K$
+changes from positive on the outer side to negative on the inner side.
+
+\vspace{2pt}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Location & $\phi$ & $k_\theta$ & $k_\phi$ & $K$\\
+\midrule
+Outer equator & $0$ & $-1/3$ & $-1$ & $1/3$\\
+Top parallel & $\pi/2$ & $0$ & $-1$ & $0$\\
+Inner equator & $\pi$ & $1$ & $-1$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.74\linewidth,trim=40 4 40 55,clip]{figures/torus_gaussian_curvature.pdf}
+\caption{Gaussian curvature on the torus. The dashed curve marks the upper
+parallel where $K=0$.}
+\label{fig:heat}
+\end{figure}
+\end{example}
+
+The torus calculation uses the unit normal to find $K$.
+To connect this expression to the first fundamental form,
+we next express the derivatives of the unit normal in terms
+of the coefficients of the two fundamental forms.
+
+
+\section{The Weingarten equations}
+
+The Weingarten equations express the derivatives of the unit normal
+in the coordinate basis. Their determinant gives a formula for $K$
+in terms of both fundamental forms.
+
+Differentiate $\langle\mathbf{x}_u,N\rangle=0$ with respect to $u$.
+Then $e=-\langle\mathbf{x}_u,N_u\rangle$.
+Taking the other derivatives gives
+\[
+f=-\langle\mathbf{x}_u,N_v\rangle=-\langle\mathbf{x}_v,N_u\rangle,
+\qquad g=-\langle\mathbf{x}_v,N_v\rangle.
+\]
+In the coordinate basis, let
+$A$ be the matrix of $-dN_p$, with its columns giving the coordinates
+of the images of $\mathbf{x}_u$ and $\mathbf{x}_v$. The inner-product
+identities give
+\[
+\begin{pmatrix}E&F\\ F&G\end{pmatrix}A
+=\begin{pmatrix}e&f\\ f&g\end{pmatrix}.
+\]
+This matrix relation determines the coefficients of the derivatives
+of the normal. Those derivative formulas are the Weingarten equations
+\cite[Section 3-3, pp.~154--155]{docarmo}. Taking determinants and
+using $EG-F^2>0$ gives
+\begin{equation}\label{eq:coordinate-K}
+K=\frac{eg-f^2}{EG-F^2}.
+\end{equation}
+
+For the ring torus with coordinates $(\theta,\phi)$ and
+$\rho=2+\cos\phi$, the first form
+has $E=\rho^2$, $F=0$, and $G=1$. Since
+$N_\theta=(\cos\phi/\rho)\mathbf{x}_\theta$ and
+$N_\phi=\mathbf{x}_\phi$, the coefficients of the second form are
+$e=-\rho\cos\phi$, $f=0$, and $g=-1$. The curvature formula gives
+\[
+K=\frac{(-\rho\cos\phi)(-1)}{\rho^2}
+ =\frac{\cos\phi}{2+\cos\phi}.
+\]
+The denominator $EG-F^2$ depends only on the metric. To obtain an
+intrinsic formula for $K$, we need a metric expression for the
+numerator $eg-f^2$ as well.
+
+\section{Derivatives of the moving frame}
+Following do Carmo \cite[Section 4-3, pp.~231--235]{docarmo}, we
+differentiate each member of the frame
+$(\mathbf{x}_u,\mathbf{x}_v,N)$ in both coordinate directions.
+This is the surface counterpart of differentiating the Frenet frame
+along a curve. Here the frame varies in two directions, so we can
+compare the results of differentiating in different orders.
+\begin{equation}\label{eq:split-frame}
+\begin{aligned}
+\mathbf{x}_{uu}&=\Gamma^1_{11}\mathbf{x}_u+\Gamma^2_{11}\mathbf{x}_v+eN,\\
+\mathbf{x}_{uv}&=\Gamma^1_{12}\mathbf{x}_u+\Gamma^2_{12}\mathbf{x}_v+fN,\\
+\mathbf{x}_{vu}&=\Gamma^1_{21}\mathbf{x}_u+\Gamma^2_{21}\mathbf{x}_v+fN,\\
+\mathbf{x}_{vv}&=\Gamma^1_{22}\mathbf{x}_u+\Gamma^2_{22}\mathbf{x}_v+gN,\\
+N_u&=a_{11}\mathbf{x}_u+a_{21}\mathbf{x}_v,\\
+N_v&=a_{12}\mathbf{x}_u+a_{22}\mathbf{x}_v .
+\end{aligned}
+\end{equation}
+The Christoffel symbols $\Gamma^k_{ij}$ are the tangent coefficients
+in the first four equations. The lower indices specify the
+derivatives, and the upper index selects the tangent basis vector. It is possible to solve for each Christoffel symbol in terms of $E,F,G$ and their derivatives, but it is not done here, and not required for the following line of calculations. The important fact is that we can solve this system, and the Christoffel symbols encode only intrinsic metric information about the surface.
+
+Equality of $\mathbf{x}_{uv}$ and $\mathbf{x}_{vu}$ gives
+$\Gamma^k_{12}=\Gamma^k_{21}$. The two derivatives of $N$ are tangent
+because $N$ has unit length. The columns of $(a_{ij})$ represent
+$dN$ in the coordinate basis.
+
+To find $\Gamma^1_{11}$ and $\Gamma^2_{11}$, take the inner product
+of the first line of \eqref{eq:split-frame} with each coordinate tangent.
+Because the normal is perpendicular to both, this gives a linear
+system with coefficient matrix
+\[
+M=\begin{pmatrix}E&F\\ F&G\end{pmatrix}.
+\]
+Its right-hand side consists of inner products that we can compute
+using derivatives of the metric. In particular,
+$E_u=2\langle\mathbf{x}_{uu},\mathbf{x}_u\rangle$ and
+$F_u=\langle\mathbf{x}_{uu},\mathbf{x}_v\rangle+E_v/2$.
+The other three systems follow by the same product rule:
+\begin{align}
+M\binom{\Gamma^1_{11}}{\Gamma^2_{11}}
+  &=\binom{E_u/2}{F_u-E_v/2},\label{eq:gamma11}\\
+M\binom{\Gamma^1_{12}}{\Gamma^2_{12}}
+  &=\binom{E_v/2}{G_u/2},\label{eq:gamma12}\\
+M\binom{\Gamma^1_{22}}{\Gamma^2_{22}}
+  &=\binom{F_v-G_u/2}{G_v/2}.\label{eq:gamma22}
+\end{align}
+The determinant $EG-F^2$ is positive, so all three systems have unique
+solutions. In a given coordinate chart, the metric and its first
+derivatives therefore determine the tangent coefficients in
+\eqref{eq:split-frame} \cite[Section 4-3]{docarmo}.
+
+\section{Gauss's Theorema Egregium}
+\begin{theorem}[Gauss's Theorema Egregium]
+The Gaussian curvature $K$ of a surface is invariant under local
+isometries.
+\end{theorem}
+\begin{proof}
+The frame derivatives in \eqref{eq:split-frame} must be consistent
+with equality of mixed partial derivatives. There are three
+identities to consider:
+\[
+(\mathbf{x}_{uu})_v-(\mathbf{x}_{uv})_u=0,\qquad
+(\mathbf{x}_{vv})_u-(\mathbf{x}_{vu})_v=0,\qquad
+(N_u)_v-(N_v)_u=0.
+\]
+The Gauss formula follows from the first identity. Differentiate the
+first two frame equations and compare the coefficients of
+$\mathbf{x}_v$ in the resulting expressions:
+\begin{equation}\label{eq:gauss-coefficients}
+\begin{aligned}
+(\Gamma^2_{11})_v+\Gamma^1_{11}\Gamma^2_{12}
+ +\Gamma^2_{11}\Gamma^2_{22}+e a_{22}
+={}&(\Gamma^2_{12})_u+\Gamma^1_{12}\Gamma^2_{11}\\
+ &+\Gamma^2_{12}\Gamma^2_{12}+f a_{21}.
+\end{aligned}
+\end{equation}
+For instance, the term $e a_{22}$ comes from differentiating $eN$
+in the $v$ direction. Its derivative is $e_vN+eN_v$, and the
+$\mathbf{x}_v$ coefficient of $N_v$ is $a_{22}$.
+
+Let $D=EG-F^2$. The inner products of $N_u$ with
+$\mathbf{x}_u$ and $\mathbf{x}_v$ are $-e$ and $-f$.
+For $N_v$ they are $-f$ and $-g$. Thus we can solve for the two
+coefficients needed in \eqref{eq:gauss-coefficients}:
+\[
+M\binom{a_{11}}{a_{21}}=\binom{-e}{-f},\qquad
+M\binom{a_{12}}{a_{22}}=\binom{-f}{-g}.
+\]
+Inverting $M$ gives $a_{21}=(Fe-Ef)/D$ and
+$a_{22}=(Ff-Eg)/D$. Consequently,
+\[
+e a_{22}-f a_{21}
+ =-\frac{E(eg-f^2)}{D}=-EK.
+\]
+Rearranging \eqref{eq:gauss-coefficients} now yields the Gauss
+formula in the form of do Carmo's equation~(5):
+\begin{equation}\label{eq:gauss-metric}
+\begin{aligned}
+(\Gamma^2_{12})_u-(\Gamma^2_{11})_v
+ &+\Gamma^1_{12}\Gamma^2_{11}+(\Gamma^2_{12})^2\\
+ &-\Gamma^2_{11}\Gamma^2_{22}-\Gamma^1_{11}\Gamma^2_{12}
+ =-EK .
+\end{aligned}
+\end{equation}
+We can divide by $-E$ because $E=\|\mathbf{x}_u\|^2>0$. The Christoffel symbols depend on the metric and its first
+derivatives, so the left-hand side involves derivatives of the
+metric through order two.
+
+Let \(\varphi\) be a local isometry from \(S\) to \(\widetilde S\). Choose a parametrization \(\mathbf{x}\) of a patch of \(S\) where \(\varphi\) is defined. Then \(\widetilde{\mathbf{x}}=\varphi\circ\mathbf{x}\) parametrizes the corresponding patch of \(\widetilde S\) using the same coordinates \((u,v)\). Because \(\varphi\) preserves the inner products of tangent vectors, the two parametrizations have the same metric coefficients \(E,F,G\). Formula \eqref{eq:gauss-metric} therefore gives equal Gaussian curvatures at corresponding points.
+\end{proof}
+
+The same compatibility identity also has a normal component.
+Comparing the coefficients of $N$ on the two sides of
+$(\mathbf{x}_{uu})_v=(\mathbf{x}_{uv})_u$ gives
+\[
+e_v-f_u=e\Gamma^1_{12}
+      +f(\Gamma^2_{12}-\Gamma^1_{11})-g\Gamma^2_{11}.
+\]
+This is one of the Mainardi--Codazzi equations discussed by
+do Carmo \cite[p.~235]{docarmo}.
+
+The Gauss and Mainardi--Codazzi equations express a compatibility
+condition between the first and second fundamental forms. The Gauss equation equates the curvature computed from the metric with $(eg-f^2)/(EG-F^2)$, which uses both fundamental forms.
+The Mainardi--Codazzi equations constrain how the second fundamental
+form can vary from point to point for a given metric. This matters
+when we ask the reverse question: given two candidate fundamental
+forms, can they come from a surface in $\mathbb R^3$? For the theorem
+proved here, the Gauss equation is enough to show that the first
+fundamental form determines $K$.
+
+\begin{example}[The torus calculated from its metric]
+On the ring torus, let indices $1$ and $2$ correspond to
+$\theta$ and $\phi$, respectively. For $\rho(\phi)=2+\cos\phi$,
+the metric coefficients are
+$(E,F,G)=(\rho^2,0,1)$. Here primes denote derivatives with
+respect to $\phi$. The Christoffel symbols that can be nonzero,
+up to symmetry in the lower indices, are
+\[
+\Gamma^2_{11}=-\rho\rho',\qquad
+\Gamma^1_{12}=\frac{\rho'}{\rho}.
+\]
+Substituting into \eqref{eq:gauss-metric} gives
+\[
+-\rho^2K=(\rho\rho')'-(\rho')^2=\rho\rho''.
+\]
+Therefore
+\[
+K=-\frac{\rho''}{\rho}
+ =\frac{\cos\phi}{2+\cos\phi},
+\]
+the same value obtained by differentiating the outward unit normal.
+\end{example}
+\section{Conclusion}
+The proof begins with $K=(eg-f^2)/(EG-F^2)$. Equality of mixed
+partial derivatives gives an expression for $eg-f^2$ in terms of
+the metric coefficients, the Christoffel symbols, and their first
+derivatives. Since the metric determines the Christoffel symbols,
+$E,F,G$ and their derivatives through order two determine $K$.
+
+Consequently, local isometries preserve Gaussian curvature at
+corresponding points. A difference in Gaussian curvature at two
+points therefore rules out a local isometry taking one point to
+the other.
+
+In 1827, Gauss showed that the metric of a surface determines its
+Gaussian curvature. In his 1854 habilitation lecture at G\"ottingen,
+Bernhard Riemann, whose doctoral work Gauss had supervised, extended
+this approach to spaces of arbitrary dimension \cite[pp.~833--834]{katz}
+In modern terms, the metric determines the curvature of each
+two-dimensional plane in a tangent space. This is called the
+\emph{sectional curvature} of the plane. On a surface, the tangent
+space itself is the only such plane, and its sectional curvature
+is the Gaussian curvature $K$. In higher dimensions, different
+planes at the same point can have different sectional curvatures.
+Riemann's extension of intrinsic geometry opened up numerous new areas in differential geometry.
+
+\section{Reflection and acknowledgments}
+
+My first experience writing proofs and doing geometric analysis came
+during a summer research project with two other undergraduates under
+the guidance of Dr.~Dylan Helliwell. We explored a novel combination
+of the hyperbolic half-plane model with the Taxicab distance metric.
+This space did not have norms arising from inner products, and
+consequently, we could not use Gauss's theorem to obtain a notion
+of Gaussian curvature. We ended up using results from Mikhail Gromov
+on the curvature of hyperbolic space. When it came time to choose
+a topic for my senior synthesis, I wanted to understand the
+mathematical foundations of that research, our approach to finding
+the curvature of spaces, and why this elusive theorem, which we
+were unable to apply, was considered "remarkable."
+
+Dr.~Helliwell and I began studying differential geometry and
+settled on a goal of understanding the proof of Gauss's remarkable theorem. We dusted off a copy of Manfredo P. do Carmo's \textit{Differential Geometry of Curves and Surfaces} and met a few times a week for more than three months. Studying the history alongside the mathematics helped me understand how a question about measuring curvature led to a theorem about what can be known about a surface intrinsically.
+
+We worked through exercises, did calculations by hand, and developed
+our own parametrization of a torus. The torus gave me a surface I
+could picture as I followed the proof. I could track how the unit
+normal changes, see where Gaussian curvature changes sign, and then
+recover the same curvature from the metric alone. Seeing the two
+calculations agree on a surface we had worked out by hand made the
+theorem more concrete for me.
+
+I extend my gratitude to Dr.~Helliwell for his guidance during both projects and for
+the time he spent working through the mathematics with me.
+
+\begin{thebibliography}{9}
+\bibitem{docarmo}
+M. P. do Carmo, \textit{Differential Geometry of Curves and Surfaces},
+Prentice-Hall, 1976.
+\bibitem{katz}
+V. J. Katz,
+\textit{A History of Mathematics: An Introduction},
+3rd ed., Addison-Wesley, 2009.
+\end{thebibliography}
+\end{document}
