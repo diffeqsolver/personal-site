@@ -1,8 +1,8 @@
 [
   {
-    "listing": "/research.html",
+    "listing": "/macro.html",
     "items": [
-      "/research/taxicab-hyperbolic-geometry.html"
+      "/macro/term-structure-and-recession-signals.html"
     ]
   },
   {
@@ -14,9 +14,9 @@
     ]
   },
   {
-    "listing": "/macro.html",
+    "listing": "/research.html",
     "items": [
-      "/macro/term-structure-and-recession-signals.html"
+      "/research/taxicab-hyperbolic-geometry.html"
     ]
   }
 ]
